@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Government Jobs - Job Alert Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Government Job Vacancies</h1>
+    <p>Central & State Government Recruitment Notifications</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="govt-jobs.html" class="active">Govt Jobs</a>
+    <a href="private-jobs.html">Private Jobs</a>
+    <a href="admit-results.html">Admit Card & Results</a>
+  </nav>
+
+  <div class="container">
+    <div class="search-box">
+      <input type="text" id="searchInput" onkeyup="filterJobs()" placeholder="Search govt jobs by post, state, or qualification (e.g., 10th, SSC, Odisha)...">
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>All Active Govt Recruitments</h2>
+        <span class="badge badge-govt">Updated Daily</span>
+      </div>
+      <ul class="job-list" id="jobList">
+        
+        <li class="job-item">
+          <div class="job-info">
+            <h3>OSSSC Revenue Inspector (RI) & Amin</h3>
+            <p class="job-meta">State: Odisha • Qual: 12th / Graduate • Last Date: 28 Dec 2026</p>
+          </div>
+          <a href="#" class="btn">Apply Now</a>
+        </li>
+
+        <li class="job-item">
+          <div class="job-info">
+            <h3>SSC Combined Graduate Level (CGL)</h3>
+            <p class="job-meta">All India • Qual: Any Bachelor's Degree • Last Date: 30 Dec 2026</p>
+          </div>
+          <a href="#" class="btn">Apply Now</a>
+        </li>
+
+        <li class="job-item">
+          <div class="job-info">
+            <h3>India Post Gramin Dak Sevak (GDS)</h3>
+            <p class="job-meta">Odisha & All India • Qual: 10th Pass • Last Date: 05 Jan 2027</p>
+          </div>
+          <a href="#" class="btn">Apply Now</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <p>Follow us on Instagram: <a href="https://instagram.com" target="_blank">@bhajan_saar</a></p>
+  </footer>
+
+  <script>
+    function filterJobs() {
+      let input = document.getElementById('searchInput').value.toLowerCase();
+      let items = document.querySelectorAll('#jobList .job-item');
+      items.forEach(item => {
+        let text = item.innerText.toLowerCase();
+        item.style.display = text.includes(input) ? 'flex' : 'none';
+      });
+    }
+  </script>
+
+</body>
+</html>

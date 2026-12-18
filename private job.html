@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private Jobs - Job Alert Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Private & Corporate Jobs</h1>
+    <p>Verified IT, Banking, and Walk-In Interview Alerts</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="govt-jobs.html">Govt Jobs</a>
+    <a href="private-jobs.html" class="active">Private Jobs</a>
+    <a href="admit-results.html">Admit Card & Results</a>
+  </nav>
+
+  <div class="container">
+    <div class="search-box">
+      <input type="text" id="searchInput" onkeyup="filterJobs()" placeholder="Search private jobs by company, city, or role (e.g., TCS, Bank, Bhubaneswar)...">
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Latest Private Openings</h2>
+        <span class="badge badge-pvt">Free Apply</span>
+      </div>
+      <ul class="job-list" id="jobList">
+        
+        <li class="job-item">
+          <div class="job-info">
+            <h3>TCS Graduate Trainee Hiring</h3>
+            <p class="job-meta">Location: Bhubaneswar / Pan India • Qual: B.Tech / B.Sc / BCA</p>
+          </div>
+          <a href="#" class="btn btn-green">Apply Now</a>
+        </li>
+
+        <li class="job-item">
+          <div class="job-info">
+            <h3>HDFC Bank Relationship Officer</h3>
+            <p class="job-meta">Location: Balasore, Cuttack, Bhubaneswar • Qual: Any Graduate</p>
+          </div>
+          <a href="#" class="btn btn-green">Apply Now</a>
+        </li>
+
+        <li class="job-item">
+          <div class="job-info">
+            <h3>Flipkart Supply Chain Executive</h3>
+            <p class="job-meta">Location: Odisha Hubs • Qual: 12th Pass / Diploma</p>
+          </div>
+          <a href="#" class="btn btn-green">Apply Now</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <p>Follow us on Instagram: <a href="https://instagram.com" target="_blank">@bhajan_saar</a></p>
+  </footer>
+
+  <script>
+    function filterJobs() {
+      let input = document.getElementById('searchInput').value.toLowerCase();
+      let items = document.querySelectorAll('#jobList .job-item');
+      items.forEach(item => {
+        let text = item.innerText.toLowerCase();
+        item.style.display = text.includes(input) ? 'flex' : 'none';
+      });
+    }
+  </script>
+
+</body>
+</html>
