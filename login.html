@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Login - HARIVANSHI Job Alert</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-box { max-width: 400px; margin: 30px auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center; }
+    .auth-box h2 { margin-bottom: 16px; color: #0f172a; }
+    .auth-input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
+    .auth-btn { width: 100%; padding: 12px; margin-top: 10px; border: none; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .btn-google { background: #db4437; color: #fff; }
+    .btn-otp { background: #1d4ed8; color: #fff; }
+    .divider { margin: 18px 0; color: #64748b; font-size: 0.85rem; }
+    #statusMsg { margin-top: 12px; font-size: 0.88rem; color: #166534; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>HARIVANSHI JOB ALERT</h1>
+    <p>Sign in with Gmail or Mobile OTP</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="govt-jobs.html">Govt Jobs</a>
+    <a href="private-jobs.html">Private Jobs</a>
+    <a href="admit-results.html">Admit & Results</a>
+    <a href="login.html" class="active">Login</a>
+  </nav>
+
+  <div class="container">
+    <div class="auth-box">
+      <h2>Member Login</h2>
+      
+      <!-- Gmail Login Button -->
+      <button class="auth-btn btn-google" id="googleLoginBtn">Continue with Gmail</button>
+
+      <div class="divider">— OR LOGIN WITH PHONE OTP —</div>
+
+      <!-- Phone OTP Section -->
+      <input type="tel" id="phoneNumber" class="auth-input" value="+91 " placeholder="+91 9876543210">
+      <div id="recaptcha-container"></div>
+      <button class="auth-btn btn-otp" id="sendOtpBtn">Send OTP</button>
+
+      <div id="otpVerifySection" style="display:none; margin-top: 12px;">
+        <input type="number" id="otpCode" class="auth-input" placeholder="Enter 6-digit OTP">
+        <button class="auth-btn btn-otp" id="verifyOtpBtn" style="background:#15803d;">Verify & Login</button>
+      </div>
+
+      <p id="statusMsg"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>Follow us on Instagram: <a href="https://instagram.com" target="_blank">@bhajan_saar</a></p>
+    <p style="margin-top:6px;">© 2026 HARIVANSHI JOB ALERT • 100% Free Updates</p>
+  </footer>
+
+  <!-- Firebase SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, RecaptchaVerifier, signInWithPhoneNumber } from "https://gstatic.com";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD1Li4MI7QpvgF14DJy4d0FDNxAiijPZWY",
+      authDomain: "harivanshi-job-alert.firebaseapp.com",
+      projectId: "harivanshi-job-alert",
+      storageBucket: "harivanshi-job-alert.firebasestorage.app",
+      messagingSenderId: "173040025508",
+      appId: "1:173040025508:web:5e29d8fcdd3d98594d0b31",
+      measurementId: "G-Q2XHFET365"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const statusMsg = document.getElementById("statusMsg");
+
+    // 1. Gmail Login
+    document.getElementById("googleLoginBtn").addEventListener("click", () => {
+      const provider = new GoogleAuthProvider();
+      signInWithPopup(auth, provider)
+        .then((result) => {
+          statusMsg.style.color = "#166534";
+          statusMsg.innerText = "Welcome, " + result.user.displayName + "! Redirecting...";
+          setTimeout(() => window.location.href = "index.html", 1500);
+        })
+        .catch((error) => {
+          statusMsg.style.color = "#991b1b";
+          statusMsg.innerText = error.message;
+        });
+    });
+
+    // 2. Setup Invisible reCAPTCHA for Phone OTP
+    window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+      'size': 'invisible'
+    });
+
+    // 3. Send Phone OTP
+    document.getElementById("sendOtpBtn").addEventListener("click", () => {
+      const phoneNumber = document.getElementById("phoneNumber").value.replace(/\s+/g, '');
+      if (!phoneNumber.startsWith("+") || phoneNumber.length < 12) {
+        alert("Please enter a valid number with +91 (e.g., +919876543210)");
+        return;
+      }
+      statusMsg.style.color = "#1d4ed8";
+      statusMsg.innerText = "Sending OTP...";
+      signInWithPhoneNumber(auth, phoneNumber, window.recaptchaVerifier)
+        .then((confirmationResult) => {
+          window.confirmationResult = confirmationResult;
+          document.getElementById("otpVerifySection").style.display = "block";
+          statusMsg.style.color = "#166534";
+          statusMsg.innerText = "OTP sent to " + phoneNumber;
+        })
+        .catch((error) => {
+          statusMsg.style.color = "#991b1b";
+          statusMsg.innerText = error.message;
+        });
+    });
+
+    // 4. Verify OTP
+    document.getElementById("verifyOtpBtn").addEventListener("click", () => {
+      const code = document.getElementById("otpCode").value.trim();
+      window.confirmationResult.confirm(code)
+        .then((result) => {
+          statusMsg.style.color = "#166534";
+          statusMsg.innerText = "Phone verified! Redirecting...";
+          setTimeout(() => window.location.href = "index.html", 1500);
+        })
+        .catch((error) => {
+          statusMsg.style.color = "#991b1b";
+          statusMsg.innerText = "Invalid OTP. Please try again.";
+        });
+    });
+  </script>
+
+</body>
+</html>
